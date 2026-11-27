@@ -1,6 +1,6 @@
-#  Ekhanei Shob
+# smart-agriculture-assistant
 
-One sentence: Ekhanei Shob is a university-based platform where students can find, share, and exchange academic resources, previous exam questions, books, and peer assistance in one centralized place.
+One sentence: An intelligent machine learning-based agriculture assistant that provides crop recommendations and detects plant diseases to support smarter and more efficient farming.
 
 | | |
 |---|---|
