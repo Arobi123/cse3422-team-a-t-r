@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>রোগ পরীক্ষা | CropSense — স্মার্ট কৃষি সহায়ক</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="disease">
+  <div id="appHeader"></div>
+
+  <section class="page-hero">
+    <div class="container page-hero-grid">
+      <div>
+        <div class="eyebrow" data-i18n="disHeroEyebrow"></div>
+        <h1 data-i18n-html="disHeroTitle"></h1>
+        <p data-i18n="disHeroDesc"></p>
+      </div>
+      <img class="hero-thumb" src="images/leaf.jpg" alt="আক্রান্ত পাতার ম্যাক্রো ছবি">
+    </div>
+  </section>
+
+  <main class="page-main">
+    <div class="container grid-main-side">
+      <!-- Upload & Scan Studio -->
+      <section class="card card-elevated">
+        <div class="steps-inline">
+          <div class="step-item"><span class="step-num">1</span><span data-i18n="disStep1"></span></div>
+          <div class="step-item"><span class="step-num">2</span><span data-i18n="disStep2"></span></div>
+          <div class="step-item"><span class="step-num">3</span><span data-i18n="disStep3"></span></div>
+        </div>
+
+        <form id="diseaseForm">
+          <div class="form-grid" style="margin-bottom:14px">
+            <div class="field">
+              <label class="field-label" for="cropNameSel" id="lblCropSel">ফসলের ধরন</label>
+              <select id="cropNameSel" class="select">
+                <option value="Potato">আলু / Potato</option>
+                <option value="Rice">ধান / Rice</option>
+                <option value="Tomato">টমেটো / Tomato</option>
+                <option value="Wheat">গম / Wheat</option>
+                <option value="Vegetables">অন্যান্য সবজি / Vegetables</option>
+              </select>
+            </div>
+            <div class="field">
+              <label class="field-label" for="scanDistSel" data-i18n="labelDivision"></label>
+              <select id="scanDistSel" class="select"></select>
+            </div>
+          </div>
+
+          <div class="dropzone" id="dropzone" role="button" tabindex="0">
+            <div class="dropzone-icon">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+            </div>
+            <h3 data-i18n="dropTitle"></h3>
+            <p data-i18n="dropHint"></p>
+            <button type="button" class="btn btn-outline btn-sm" id="pickBtn" data-i18n="btnPickFile"></button>
+            <input id="leafInput" type="file" accept="image/*" capture="environment" class="sr-only">
+          </div>
+
+          <div class="mt-2">
+            <span class="text-xs fw-600 muted" data-i18n="sampleTitle"></span>
+            <div class="sample-strip" id="sampleStrip">
+              <button type="button" class="sample-btn" data-sample="images/leaf.jpg" data-crop="Tomato">
+                <img src="images/leaf.jpg" alt="Blight leaf sample">
+                <span id="smpBlight">আক্রান্ত পাতা (Blight)</span>
+              </button>
+              <button type="button" class="sample-btn" data-sample="images/leaf-healthy.jpg" data-crop="Rice" id="healthySampleBtn">
+                <img src="images/leaf-healthy.jpg" alt="Healthy leaf sample" onerror="this.src='images/land.jpg'">
+                <span id="smpHealthy">সুস্থ পাতা (Healthy)</span>
+              </button>
+              <button type="button" class="sample-btn" data-sample="images/land.jpg" data-crop="Rice">
+                <img src="images/land.jpg" alt="Field sample">
+                <span id="smpField">মাঠের নমুনা</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="scan-stage" id="scanStage" hidden>
+            <img id="previewImg" alt="নির্বাচিত পাতার ছবি">
+            <div class="scan-beam"></div>
+          </div>
+
+          <div class="btn-row mt-3">
+            <button type="submit" class="btn btn-primary" id="analyzeBtn" disabled>
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+              <span data-i18n="btnAnalyze"></span>
+            </button>
+            <button type="button" class="btn btn-secondary" id="resetBtn" hidden>Reset</button>
+          </div>
+        </form>
+
+        <!-- Result Card -->
+        <div id="resultBox" class="mt-4" hidden></div>
+      </section>
+
+      <!-- Side Guide & Scan History -->
+      <aside class="stack-lg">
+        <section class="card">
+          <h3 class="card-title" id="guideTitle">ভালো ছবি তোলার টিপস</h3>
+          <ul class="clean-list mt-2" id="photoTips"></ul>
+        </section>
+
+        <section class="card">
+          <div class="card-header">
+            <h3 class="card-title" id="recentScansTitle">সাম্প্রতিক স্ক্যান লগ</h3>
+            <a href="admin.html" class="text-xs fw-600">All →</a>
+          </div>
+          <ul class="clean-list" id="scanLogList"></ul>
+        </section>
+
+        <div class="alert alert-warn">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          <div id="modelDisclaimer" class="text-sm"></div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <canvas id="analysisCanvas" width="128" height="128" hidden></canvas>
+  <div id="appFooter"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    (function () {
+      const leafInput = document.getElementById('leafInput');
+      const dropzone = document.getElementById('dropzone');
+      const scanStage = document.getElementById('scanStage');
+      const previewImg = document.getElementById('previewImg');
+      const analyzeBtn = document.getElementById('analyzeBtn');
+      const resetBtn = document.getElementById('resetBtn');
+      const resultBox = document.getElementById('resultBox');
+      const scanDistSel = document.getElementById('scanDistSel');
+      let lastDiagnosis = null;
+
+      function populateDivs() {
+        const lang = CropSense.getLang();
+        const cur = scanDistSel.value || CropSense.getUser().division || 'dhaka';
+        scanDistSel.innerHTML = CROPSENSE_DATA.divisions.map(d =>
+          `<option value="${lang === 'bn' ? d.bn : d.en}" ${d.id === cur ? 'selected' : ''}>${lang === 'bn' ? d.bn : d.en}</option>`
+        ).join('');
+      }
+      populateDivs();
+
+      function loadImageSrc(src) {
+        previewImg.onload = () => {
+          scanStage.hidden = false;
+          analyzeBtn.disabled = false;
+          resetBtn.hidden = false;
+          resultBox.hidden = true;
+        };
+        previewImg.src = src;
+      }
+
+      document.getElementById('pickBtn').addEventListener('click', e => {
+        e.stopPropagation();
+        leafInput.click();
+      });
+      dropzone.addEventListener('click', () => leafInput.click());
+      dropzone.addEventListener('dragover', e => { e.preventDefault(); dropzone.classList.add('dragover'); });
+      dropzone.addEventListener('dragleave', () => dropzone.classList.remove('dragover'));
+      dropzone.addEventListener('drop', e => {
+        e.preventDefault();
+        dropzone.classList.remove('dragover');
+        const file = e.dataTransfer.files[0];
+        if (file && file.type.startsWith('image/')) loadImageSrc(URL.createObjectURL(file));
+      });
+      leafInput.addEventListener('change', e => {
+        const file = e.target.files[0];
+        if (file) loadImageSrc(URL.createObjectURL(file));
+      });
+
+      document.querySelectorAll('.sample-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.getElementById('cropNameSel').value = btn.dataset.crop;
+          loadImageSrc(btn.dataset.sample);
+        });
+      });
+
+      resetBtn.addEventListener('click', () => {
+        scanStage.hidden = true;
+        resultBox.hidden = true;
+        analyzeBtn.disabled = true;
+        resetBtn.hidden = true;
+        leafInput.value = '';
+        lastDiagnosis = null;
+      });
+
+      /* Client-side RGB lesion color heuristic (transparent preview demo for CNN API) */
+      function estimateLesionPercent() {
+        try {
+          const canvas = document.getElementById('analysisCanvas');
+          const ctx = canvas.getContext('2d', { willReadFrequently: true });
+          ctx.clearRect(0, 0, 128, 128);
+          ctx.drawImage(previewImg, 0, 0, 128, 128);
+          const data = ctx.getImageData(0, 0, 128, 128).data;
+          let leafPixels = 0;
+          let lesionPixels = 0;
+          for (let i = 0; i < data.length; i += 4) {
+            const r = data[i], g = data[i + 1], b = data[i + 2];
+            const isGreen = g > r + 8 && g > b + 12 && g > 45;
+            const isBrownOrYellow = (r > 70 && g > 40 && r >= g - 12 && b < g * 0.85 && r - b > 26);
+            if (isGreen || isBrownOrYellow) leafPixels++;
+            if (isBrownOrYellow) lesionPixels++;
+          }
+          if (leafPixels < 200) return 6;
+          return Math.min(68, Math.max(2, Math.round((lesionPixels / leafPixels) * 100)));
+        } catch {
+          return previewImg.src.includes('healthy') ? 4 : 24;
+        }
+      }
+
+      function renderResult(diag) {
+        const lang = CropSense.getLang();
+        const d = CROPSENSE_DATA.diseases.find(x => x.id === diag.diseaseId) || CROPSENSE_DATA.diseases[0];
+        const badgeCls = d.severity === 'high' ? 'badge-coral' : d.severity === 'moderate' ? 'badge-gold' : 'badge-green';
+        const organic = lang === 'bn' ? d.organicBn : d.organicEn;
+        const care = lang === 'bn' ? d.careBn : d.careEn;
+        resultBox.innerHTML = `
+          <div class="divider"></div>
+          <div class="card" style="border-color:var(--emerald-600);background:var(--emerald-50)">
+            <div class="flex-between">
+              <div>
+                <span class="badge ${badgeCls}">${lang === 'bn' ? d.sevBn : d.sevEn}</span>
+                <span class="badge badge-slate">${CropSense.escapeHTML(diag.crop)}</span>
+                <h3 class="mt-2 mb-0">${CropSense.escapeHTML(lang === 'bn' ? d.bn : d.en)}</h3>
+              </div>
+              <div class="score-circle">
+                <strong>${CropSense.toBnNum(diag.pct)}%</strong>
+                <span>${lang === 'bn' ? 'প্রভাবিত এলাকা*' : 'Est. Area*'}</span>
+              </div>
+            </div>
+            <div class="progress-track mt-2"><div class="progress-fill" style="width:${Math.min(100, diag.pct * 1.4)}%;${d.severity==='high'?'background:var(--coral-600)':''}"></div></div>
+            <p class="text-sm mt-2">${CropSense.escapeHTML(lang === 'bn' ? d.descBn : d.descEn)}</p>
+            <div class="grid-2 mt-3">
+              <div class="card" style="padding:14px">
+                <strong class="text-sm">${lang === 'bn' ? 'প্রাকৃতিক ও জৈব প্রতিরোধ' : 'Organic & Cultural Steps'}</strong>
+                <ul class="clean-list mt-1">${organic.map(x => `<li class="text-sm">✓ <span>${CropSense.escapeHTML(x)}</span></li>`).join('')}</ul>
+              </div>
+              <div class="card" style="padding:14px">
+                <strong class="text-sm">${lang === 'bn' ? 'করণীয় ও চিকিৎসা নির্দেশনা' : 'Recommended Care'}</strong>
+                <ul class="clean-list mt-1">${care.map(x => `<li class="text-sm">→ <span>${CropSense.escapeHTML(x)}</span></li>`).join('')}</ul>
+              </div>
+            </div>
+            <div class="btn-row mt-3 no-print">
+              <a class="btn btn-primary btn-sm" href="expert.html">${lang === 'bn' ? 'বিশেষজ্ঞের পরামর্শ নিন' : 'Ask an Expert'}</a>
+              <a class="btn btn-gold btn-sm" href="tel:16123">${lang === 'bn' ? 'কল করুন: ১৬১২৩' : 'Call 16123'}</a>
+              <button type="button" class="btn btn-secondary btn-sm" onclick="window.print()">${CropSense.t('btnPrint')}</button>
+            </div>
+            <p class="text-xs muted mt-2 mb-0">${lang === 'bn' ? '*ফ্রন্ট-এন্ড রঙ বিশ্লেষণ প্রিভিউ ডেমো। চূড়ান্ত শনাক্তকরণে TensorFlow CNN API ব্যবহার হবে।' : '*Estimated from client-side color preview heuristic; production builds connect to the TensorFlow CNN API.'}</p>
+          </div>`;
+        resultBox.hidden = false;
+      }
+
+      document.getElementById('diseaseForm').addEventListener('submit', e => {
+        e.preventDefault();
+        analyzeBtn.disabled = true;
+        scanStage.classList.add('scanning');
+        resultBox.hidden = true;
+        // TODO: Replace with FormData POST /api/predict/disease (Python TensorFlow CNN)
+        setTimeout(() => {
+          scanStage.classList.remove('scanning');
+          analyzeBtn.disabled = false;
+          const pct = estimateLesionPercent();
+          const diseaseId = pct >= 26 ? 'early_blight' : pct >= 10 ? 'brown_spot' : 'healthy';
+          const crop = document.getElementById('cropNameSel').value;
+          const diag = {
+            id: 'SCN-' + Math.floor(500 + Math.random() * 499),
+            crop,
+            diseaseId,
+            pct,
+            severity: pct >= 26 ? 'high' : pct >= 10 ? 'moderate' : 'low',
+            district: scanDistSel.value,
+            date: new Date().toISOString().slice(0, 10)
+          };
+          lastDiagnosis = diag;
+          const scans = CropSense.getScans();
+          scans.unshift(diag);
+          CropSense.setJSON(CropSense.KEYS.scans, scans.slice(0, 25));
+          renderResult(diag);
+          renderScanLog();
+          CropSense.toast(CropSense.getLang() === 'bn' ? 'স্ক্যান সম্পন্ন ও লগে সংরক্ষিত হয়েছে!' : 'Scan completed and logged!');
+        }, 1250);
+      });
+
+      function renderScanLog() {
+        const lang = CropSense.getLang();
+        const scans = CropSense.getScans();
+        document.getElementById('scanLogList').innerHTML = scans.slice(0, 5).map(s => {
+          const d = CROPSENSE_DATA.diseases.find(x => x.id === s.diseaseId) || CROPSENSE_DATA.diseases[0];
+          const cls = s.severity === 'high' ? 'badge-coral' : s.severity === 'moderate' ? 'badge-gold' : 'badge-green';
+          return `<li>
+            <span class="badge ${cls}">${CropSense.toBnNum(s.pct)}%</span>
+            <div>
+              <strong class="text-sm">${CropSense.escapeHTML(s.crop)} — ${CropSense.escapeHTML(lang === 'bn' ? d.bn.split(' (')[0] : d.en)}</strong>
+              <div class="text-xs muted">${CropSense.escapeHTML(s.district)} • ${s.date}</div>
+            </div>
+          </li>`;
+        }).join('');
+      }
+
+      function localize() {
+        const lang = CropSense.getLang();
+        populateDivs();
+        document.getElementById('lblCropSel').textContent = lang === 'bn' ? 'ফসলের ধরন' : 'Crop Type';
+        document.getElementById('smpBlight').textContent = lang === 'bn' ? 'আক্রান্ত পাতা (Blight)' : 'Infected Leaf (Blight)';
+        document.getElementById('smpHealthy').textContent = lang === 'bn' ? 'সুস্থ পাতা (Healthy)' : 'Healthy Leaf';
+        document.getElementById('smpField').textContent = lang === 'bn' ? 'মাঠের নমুনা' : 'Field Sample';
+        document.getElementById('guideTitle').textContent = lang === 'bn' ? 'ভালো ছবি তোলার টিপস' : 'Photo Capture Tips';
+        document.getElementById('recentScansTitle').textContent = lang === 'bn' ? 'সাম্প্রতিক স্ক্যান লগ' : 'Recent Scan Log';
+        const tips = lang === 'bn'
+          ? ['দিনের স্বাভাবিক আলোয় ছবি তুলুন, সরাসরি ফ্ল্যাশ এড়িয়ে চলুন।', 'আক্রান্ত পাতাটি ক্যামেরার মাঝখানে স্পষ্ট ও স্থির রাখুন।', 'সম্ভব হলে পাতার উপরের ও নিচের দুটি দিকই পরীক্ষা করুন।']
+          : ['Capture in natural daylight; avoid harsh direct flash.', 'Keep the affected leaf centered and sharply in focus.', 'Inspect both the upper and lower sides of the leaf when possible.'];
+        document.getElementById('photoTips').innerHTML = tips.map((t, i) => `<li><span class="step-num">${CropSense.toBnNum(i+1)}</span><span>${t}</span></li>`).join('');
+        document.getElementById('modelDisclaimer').textContent = lang === 'bn'
+          ? 'সতর্কতা: এটি PlantVillage-ভিত্তিক CNN মডেলের পূর্বপ্রস্তুতি ডেমো। রাসায়নিক স্প্রে করার আগে অবশ্যই বিশেষজ্ঞ বা ১৬১২৩ নম্বরে যাচাই করুন।'
+          : 'Important: Preview demo awaiting full PlantVillage CNN API integration. Always confirm with an expert or call 16123 before applying chemical sprays.';
+        renderScanLog();
+        if (lastDiagnosis) renderResult(lastDiagnosis);
+      }
+      window.addEventListener('cropsense:langchange', localize);
+      localize();
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ফসল পরামর্শ | CropSense — স্মার্ট কৃষি সহায়ক</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="crop">
+  <div id="appHeader"></div>
+
+  <section class="page-hero">
+    <div class="container page-hero-grid">
+      <div>
+        <div class="eyebrow" data-i18n="cropHeroEyebrow"></div>
+        <h1 data-i18n-html="cropHeroTitle"></h1>
+        <p data-i18n="cropHeroDesc"></p>
+      </div>
+      <img class="hero-thumb" src="images/land.jpg" alt="সূর্যোদয়ে সবুজ ফসলের মাঠ">
+    </div>
+  </section>
+
+  <main class="page-main">
+    <div class="container grid-main-side">
+      <!-- Left: Input Form & Results -->
+      <div class="stack-lg">
+        <section class="card card-elevated">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">
+                <span class="icon-badge">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 20h10M10 20c5.5-2.5.8-6.4 3-10"/><path d="M9.5 9.4c1.1.8 1.8 2.2 2.3 3.7-2 .4-3.5.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2 2.8-.5 4.4 0 5.5.8z"/></svg>
+                </span>
+                <span id="formHeading">মৌসুম ও জমির তথ্য দিন</span>
+              </h2>
+              <p class="card-subtitle" id="formSub">সহজ ৩ ধাপে সেরা ফসল খুঁজে নিন অথবা মাটির NPK তথ্য ব্যবহার করুন।</p>
+            </div>
+          </div>
+
+          <div class="tabs" role="tablist">
+            <button type="button" class="tab-btn active" id="modeSimpleBtn" data-i18n="modeSimple"></button>
+            <button type="button" class="tab-btn" id="modeMLBtn" data-i18n="modeML"></button>
+          </div>
+
+          <form id="cropForm">
+            <!-- Common Division selector -->
+            <div class="form-grid" style="margin-bottom:14px">
+              <div class="field">
+                <label class="field-label" for="divisionSelect" data-i18n="labelDivision"></label>
+                <select id="divisionSelect" class="select"></select>
+              </div>
+              <div class="field">
+                <label class="field-label" for="soilSelect" data-i18n="labelSoil"></label>
+                <select id="soilSelect" class="select">
+                  <option value="loam">দোআঁশ মাটি (Loamy)</option>
+                  <option value="clay">এঁটেল মাটি (Clay)</option>
+                  <option value="sandy">বেলে মাটি (Sandy)</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Simple Farmer Mode -->
+            <div id="simpleFields">
+              <div class="form-grid">
+                <div class="field">
+                  <label class="field-label" for="seasonSelect" data-i18n="labelSeason"></label>
+                  <select id="seasonSelect" class="select">
+                    <option value="rabi">রবি (মধ্য অক্টোবর – মধ্য মার্চ)</option>
+                    <option value="kharif1">খরিপ-১ (মধ্য মার্চ – মধ্য জুলাই)</option>
+                    <option value="kharif2">খরিপ-২ (মধ্য জুলাই – মধ্য অক্টোবর)</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label class="field-label" for="landSelect" data-i18n="labelLand"></label>
+                  <select id="landSelect" class="select">
+                    <option value="high">উঁচু জমি (High Land)</option>
+                    <option value="medium" selected>মাঝারি জমি (Medium Land)</option>
+                    <option value="low">নিচু জমি (Low Land)</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <!-- ML Soil Parameters Mode -->
+            <div id="mlFields" hidden>
+              <div class="flex-between mb-0" style="margin-bottom:10px">
+                <span class="badge badge-sky">Scikit-learn API Ready (NPK + pH + Weather)</span>
+                <button type="button" class="btn btn-outline btn-sm" id="pullWeatherBtn">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>
+                  <span data-i18n="btnUseWeather"></span>
+                </button>
+              </div>
+              <div class="form-grid">
+                <div class="field">
+                  <label class="field-label" for="inN">Nitrogen (N) <span class="field-hint">kg/ha</span></label>
+                  <div class="range-row"><input class="range" id="inN" type="range" min="10" max="140" value="80"><span class="range-val" id="valN">80</span></div>
+                </div>
+                <div class="field">
+                  <label class="field-label" for="inP">Phosphorus (P) <span class="field-hint">kg/ha</span></label>
+                  <div class="range-row"><input class="range" id="inP" type="range" min="10" max="100" value="45"><span class="range-val" id="valP">45</span></div>
+                </div>
+                <div class="field">
+                  <label class="field-label" for="inK">Potassium (K) <span class="field-hint">kg/ha</span></label>
+                  <div class="range-row"><input class="range" id="inK" type="range" min="10" max="120" value="45"><span class="range-val" id="valK">45</span></div>
+                </div>
+                <div class="field">
+                  <label class="field-label" for="inPh">Soil pH <span class="field-hint">4.5 – 8.5</span></label>
+                  <div class="range-row"><input class="range" id="inPh" type="range" min="4.5" max="8.5" step="0.1" value="6.2"><span class="range-val" id="valPh">6.2</span></div>
+                </div>
+                <div class="field">
+                  <label class="field-label" for="inTemp">Temperature <span class="field-hint">°C</span></label>
+                  <div class="range-row"><input class="range" id="inTemp" type="range" min="12" max="40" value="25"><span class="range-val" id="valTemp">25°C</span></div>
+                </div>
+                <div class="field">
+                  <label class="field-label" for="inHum">Humidity <span class="field-hint">%</span></label>
+                  <div class="range-row"><input class="range" id="inHum" type="range" min="30" max="100" value="72"><span class="range-val" id="valHum">72%</span></div>
+                </div>
+              </div>
+              <div class="field mt-2">
+                <label class="field-label" for="inRain">Monthly Rainfall <span class="field-hint">mm</span></label>
+                <div class="range-row"><input class="range" id="inRain" type="range" min="20" max="320" value="120"><span class="range-val" id="valRain">120mm</span></div>
+              </div>
+            </div>
+
+            <div class="btn-row mt-3">
+              <button type="submit" class="btn btn-primary" data-i18n="btnGetCrop"></button>
+              <button type="button" class="btn btn-secondary no-print" id="printBtn" data-i18n="btnPrint"></button>
+            </div>
+          </form>
+        </section>
+
+        <!-- Results Panel -->
+        <section class="card" id="resultsSection">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title" data-i18n="cropResultsTitle"></h2>
+              <p class="card-subtitle" data-i18n="cropResultsSub"></p>
+            </div>
+            <button type="button" class="btn btn-outline btn-sm no-print" id="saveHistoryBtn" data-i18n="btnSaveAdvice"></button>
+          </div>
+          <div id="cropResults" class="stack-md"></div>
+          <div class="alert alert-info mt-3">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+            <div id="safetyNote"></div>
+          </div>
+        </section>
+      </div>
+
+      <!-- Right: Live Weather + Recent History -->
+      <aside class="stack-lg">
+        <div class="weather-banner" id="miniWeatherCard">
+          <div class="flex-between">
+            <span class="badge" style="background:rgba(184,220,127,0.2);color:var(--lime-400)" id="wxStatusBadge">Open-Meteo</span>
+            <a href="weather.html" style="color:var(--lime-400);font-size:0.84rem;font-weight:600">7-Day →</a>
+          </div>
+          <h3 class="mt-2 mb-0" style="font-size:1.02rem;color:#dcece9" id="wxLocTitle">—</h3>
+          <div class="weather-hero-row mt-1">
+            <div>
+              <div class="weather-temp" id="wxTemp">--°C</div>
+              <div class="text-sm" style="color:#dcece9" id="wxDesc">Loading...</div>
+            </div>
+            <div style="font-size:2.8rem" id="wxIcon">🌤️</div>
+          </div>
+          <div class="weather-metrics" style="grid-template-columns:repeat(3,1fr)">
+            <div class="weather-metric"><span>Humidity</span><strong id="wxHum">--%</strong></div>
+            <div class="weather-metric"><span>Wind</span><strong id="wxWind">-- km/h</strong></div>
+            <div class="weather-metric"><span>Rain</span><strong id="wxRain">-- mm</strong></div>
+          </div>
+        </div>
+
+        <section class="card">
+          <div class="card-header">
+            <h3 class="card-title" id="histTitle">সাম্প্রতিক পরামর্শ হিস্টোরি</h3>
+            <button type="button" class="btn btn-secondary btn-sm no-print" id="clearHistBtn">Clear</button>
+          </div>
+          <ul class="clean-list" id="historyList"></ul>
+        </section>
+
+        <section class="card">
+          <h3 class="card-title" id="nextStepTitle">পরবর্তী ধাপ</h3>
+          <p class="text-sm muted mt-1" id="nextStepDesc">পাতায় দাগ দেখলে দ্রুত রোগ পরীক্ষা করুন অথবা বিশেষজ্ঞের পরামর্শ নিন।</p>
+          <div class="btn-row mt-2">
+            <a class="btn btn-outline btn-sm" href="disease.html" data-i18n="navDisease"></a>
+            <a class="btn btn-secondary btn-sm" href="expert.html" data-i18n="navExpert"></a>
+          </div>
+        </section>
+      </aside>
+    </div>
+  </main>
+
+  <div id="appFooter"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    (function () {
+      let mode = 'simple';
+      let lastRecs = [];
+      let liveWeather = null;
+      const user = CropSense.getUser();
+      const divSel = document.getElementById('divisionSelect');
+
+      function populateDivs() {
+        const lang = CropSense.getLang();
+        const prev = divSel.value || user.division || 'dhaka';
+        divSel.innerHTML = CROPSENSE_DATA.divisions.map(d =>
+          `<option value="${d.id}" ${d.id === prev ? 'selected' : ''}>${lang === 'bn' ? d.bn : d.en}</option>`
+        ).join('');
+      }
+      populateDivs();
+
+      /* Sync slider readouts */
+      const sliders = [
+        ['inN', 'valN', ''], ['inP', 'valP', ''], ['inK', 'valK', ''],
+        ['inPh', 'valPh', ''], ['inTemp', 'valTemp', '°C'], ['inHum', 'valHum', '%'], ['inRain', 'valRain', 'mm']
+      ];
+      sliders.forEach(([id, out, unit]) => {
+        const el = document.getElementById(id);
+        const target = document.getElementById(out);
+        el.addEventListener('input', () => { target.textContent = el.value + unit; });
+      });
+
+      /* Mode toggle */
+      const modeSimpleBtn = document.getElementById('modeSimpleBtn');
+      const modeMLBtn = document.getElementById('modeMLBtn');
+      modeSimpleBtn.addEventListener('click', () => {
+        mode = 'simple';
+        modeSimpleBtn.classList.add('active'); modeMLBtn.classList.remove('active');
+        document.getElementById('simpleFields').hidden = false;
+        document.getElementById('mlFields').hidden = true;
+        recommend();
+      });
+      modeMLBtn.addEventListener('click', () => {
+        mode = 'ml';
+        modeMLBtn.classList.add('active'); modeSimpleBtn.classList.remove('active');
+        document.getElementById('mlFields').hidden = false;
+        document.getElementById('simpleFields').hidden = true;
+        recommend();
+      });
+
+      /* Weather Loader */
+      async function loadWeather() {
+        const lang = CropSense.getLang();
+        const wx = await CropSense.fetchWeather(divSel.value);
+        liveWeather = wx;
+        const lbl = CropSense.weatherLabel(wx.current.weather_code, lang);
+        document.getElementById('wxLocTitle').textContent = lang === 'bn' ? wx.division.bn : wx.division.en;
+        document.getElementById('wxTemp').textContent = `${CropSense.toBnNum(Math.round(wx.current.temperature_2m))}°C`;
+        document.getElementById('wxDesc').textContent = lbl.text;
+        document.getElementById('wxIcon').textContent = lbl.icon;
+        document.getElementById('wxHum').textContent = `${CropSense.toBnNum(wx.current.relative_humidity_2m)}%`;
+        document.getElementById('wxWind').textContent = `${CropSense.toBnNum(wx.current.wind_speed_10m)} km/h`;
+        document.getElementById('wxRain').textContent = `${CropSense.toBnNum(wx.current.precipitation)} mm`;
+        document.getElementById('wxStatusBadge').textContent = wx.live ? (lang === 'bn' ? 'লাইভ • Open-Meteo' : 'Live • Open-Meteo') : (lang === 'bn' ? 'অফলাইন ডেমো' : 'Offline Fallback');
+      }
+      divSel.addEventListener('change', () => { loadWeather(); recommend(); });
+
+      document.getElementById('pullWeatherBtn').addEventListener('click', () => {
+        if (!liveWeather) return;
+        const t = Math.min(40, Math.max(12, Math.round(liveWeather.current.temperature_2m)));
+        const h = Math.min(100, Math.max(30, Math.round(liveWeather.current.relative_humidity_2m)));
+        const r = Math.min(320, Math.max(20, Math.round(liveWeather.division.defaultRain)));
+        document.getElementById('inTemp').value = t; document.getElementById('valTemp').textContent = t + '°C';
+        document.getElementById('inHum').value = h; document.getElementById('valHum').textContent = h + '%';
+        document.getElementById('inRain').value = r; document.getElementById('valRain').textContent = r + 'mm';
+        CropSense.toast(CropSense.getLang() === 'bn' ? 'লাইভ আবহাওয়ার তথ্য বসানো হয়েছে!' : 'Live weather applied to parameters!');
+        recommend();
+      });
+
+      /* Suitability Scoring Engine (swap with POST /api/predict/crop) */
+      function computeRecommendations() {
+        const crops = CropSense.getAllCrops();
+        const season = document.getElementById('seasonSelect').value;
+        const land = document.getElementById('landSelect').value;
+        const soil = document.getElementById('soilSelect').value;
+
+        if (mode === 'simple') {
+          return crops.map(c => {
+            let score = 45;
+            if (c.seasons.includes(season)) score += 30;
+            if (c.lands.includes(land)) score += 16;
+            if (c.soils.includes(soil)) score += 7;
+            if (c.seasons[0] === season && c.lands[0] === land) score += 2;
+            return { ...c, score: Math.min(98, score) };
+          }).sort((a, b) => b.score - a.score).slice(0, 4);
+        }
+
+        const n = +document.getElementById('inN').value;
+        const p = +document.getElementById('inP').value;
+        const k = +document.getElementById('inK').value;
+        const ph = +document.getElementById('inPh').value;
+        const temp = +document.getElementById('inTemp').value;
+        const hum = +document.getElementById('inHum').value;
+        const rain = +document.getElementById('inRain').value;
+
+        return crops.map(c => {
+          const ref = c.npk || { n: 80, p: 45, k: 45, ph: 6.3, temp: 26, hum: 72, rain: 120 };
+          const dist =
+            Math.abs(n - ref.n) / 130 * 0.16 +
+            Math.abs(p - ref.p) / 90 * 0.12 +
+            Math.abs(k - ref.k) / 110 * 0.12 +
+            Math.abs(ph - ref.ph) / 4 * 0.18 +
+            Math.abs(temp - ref.temp) / 28 * 0.18 +
+            Math.abs(hum - ref.hum) / 70 * 0.12 +
+            Math.abs(rain - ref.rain) / 300 * 0.12;
+          let score = Math.round(Math.max(38, Math.min(98, (1 - dist * 1.15) * 100)));
+          if (c.soils.includes(soil)) score = Math.min(99, score + 3);
+          return { ...c, score };
+        }).sort((a, b) => b.score - a.score).slice(0, 4);
+      }
+
+      function recommend() {
+        const lang = CropSense.getLang();
+        const recs = computeRecommendations();
+        lastRecs = recs;
+        const wrap = document.getElementById('cropResults');
+        wrap.innerHTML = recs.map((c, idx) => `
+          <article class="crop-card ${idx === 0 ? 'top-pick' : ''}">
+            <div class="crop-card-top">
+              <div>
+                <div class="flex-center">
+                  ${idx === 0 ? `<span class="badge badge-green">${lang === 'bn' ? 'সেরা পছন্দ' : 'Top Match'}</span>` : `<span class="badge badge-slate">#${CropSense.toBnNum(idx + 1)}</span>`}
+                  ${c.isCustom ? `<span class="badge badge-gold">Custom</span>` : ''}
+                </div>
+                <h3 class="mt-1">${CropSense.escapeHTML(lang === 'bn' ? c.bn : c.en)}</h3>
+                <div class="crop-sci">${CropSense.escapeHTML(c.sci || '')}</div>
+              </div>
+              <div class="score-circle">
+                <strong>${CropSense.toBnNum(c.score)}%</strong>
+                <span>${lang === 'bn' ? 'উপযোগিতা' : 'Match'}</span>
+              </div>
+            </div>
+            <div class="progress-track"><div class="progress-fill" style="width:${c.score}%"></div></div>
+            <div class="meta-grid">
+              <div class="meta-pill"><span>${lang === 'bn' ? 'সময়কাল' : 'Duration'}</span><strong>${CropSense.escapeHTML(lang === 'bn' ? c.durationBn : c.durationEn)}</strong></div>
+              <div class="meta-pill"><span>${lang === 'bn' ? 'আনুমানিক ফলন' : 'Est. Yield'}</span><strong>${CropSense.escapeHTML(lang === 'bn' ? c.yieldBn : c.yieldEn)}</strong></div>
+              <div class="meta-pill" style="grid-column:1/-1"><span>${lang === 'bn' ? 'রোপণ/বপনের সময়' : 'Best Sowing Window'}</span><strong>${CropSense.escapeHTML(lang === 'bn' ? c.sowBn : c.sowEn)}</strong></div>
+            </div>
+            <p class="text-sm mb-0" style="color:var(--ink-secondary)"><strong>${lang === 'bn' ? 'পরামর্শ:' : 'Tip:'}</strong> ${CropSense.escapeHTML(lang === 'bn' ? c.tipBn : c.tipEn)}</p>
+          </article>
+        `).join('');
+
+        document.getElementById('safetyNote').textContent = lang === 'bn'
+          ? 'নোট: এটি ডেমো রুল/স্কোরিং ভিত্তিক নমুনা পরামর্শ। চূড়ান্ত চাষের আগে উপজেলা কৃষি অফিসার বা ১৬১২৩ নম্বরে পরামর্শ নিন।'
+          : 'Note: These are demo rule-based/simulated rankings awaiting the Python Scikit-learn API. Always verify with your local Upazila Agriculture Officer or call 16123.';
+      }
+
+      /* History */
+      function renderHistory() {
+        const lang = CropSense.getLang();
+        const items = CropSense.getJSON(CropSense.KEYS.history, []);
+        const list = document.getElementById('historyList');
+        if (!items.length) {
+          list.innerHTML = `<li class="muted text-sm">${lang === 'bn' ? 'এখনো কোনো পরামর্শ সংরক্ষণ করা হয়নি।' : 'No saved recommendations yet.'}</li>`;
+          return;
+        }
+        list.innerHTML = items.slice(0, 5).map(it => `
+          <li>
+            <span class="badge badge-green">${CropSense.toBnNum(it.score)}%</span>
+            <div>
+              <strong class="text-sm">${CropSense.escapeHTML(it.crop)}</strong>
+              <div class="text-xs muted">${CropSense.escapeHTML(it.division)} • ${it.mode} • ${it.date}</div>
+            </div>
+          </li>
+        `).join('');
+      }
+
+      document.getElementById('saveHistoryBtn').addEventListener('click', () => {
+        if (!lastRecs.length) return;
+        const lang = CropSense.getLang();
+        const top = lastRecs[0];
+        const div = CROPSENSE_DATA.divisions.find(d => d.id === divSel.value);
+        const list = CropSense.getJSON(CropSense.KEYS.history, []);
+        list.unshift({
+          crop: lang === 'bn' ? top.bn : top.en,
+          score: top.score,
+          division: div ? (lang === 'bn' ? div.bn : div.en) : divSel.value,
+          mode: mode === 'ml' ? 'ML Params' : 'Simple',
+          date: new Date().toISOString().slice(0, 10)
+        });
+        CropSense.setJSON(CropSense.KEYS.history, list.slice(0, 20));
+        renderHistory();
+        CropSense.toast(lang === 'bn' ? 'পরামর্শ হিস্টোরিতে সংরক্ষিত হয়েছে!' : 'Recommendation saved to history!');
+      });
+
+      document.getElementById('clearHistBtn').addEventListener('click', () => {
+        CropSense.setJSON(CropSense.KEYS.history, []);
+        renderHistory();
+      });
+
+      document.getElementById('printBtn').addEventListener('click', () => window.print());
+      document.getElementById('cropForm').addEventListener('submit', e => {
+        e.preventDefault();
+        recommend();
+        document.getElementById('resultsSection').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      });
+
+      function localizeLabels() {
+        const lang = CropSense.getLang();
+        document.getElementById('formHeading').textContent = lang === 'bn' ? 'মৌসুম ও জমির তথ্য দিন' : 'Enter Farm & Soil Details';
+        document.getElementById('formSub').textContent = lang === 'bn' ? 'সহজ মোডে মৌসুম বাছাই করুন অথবা ML প্যারামিটার দিয়ে বিশ্লেষণ করুন।' : 'Pick simple season inputs or switch to full NPK & climate sliders.';
+        document.getElementById('histTitle').textContent = lang === 'bn' ? 'সংরক্ষিত পরামর্শ' : 'Saved History';
+        document.getElementById('nextStepTitle').textContent = lang === 'bn' ? 'পরবর্তী ধাপ' : 'Next Steps';
+        document.getElementById('nextStepDesc').textContent = lang === 'bn' ? 'পাতায় কোনো দাগ বা রোগের লক্ষণ দেখলে দ্রুত ছবি তুলে পরীক্ষা করুন।' : 'Notice spots on a leaf? Scan it right away or consult an expert.';
+        populateDivs();
+        loadWeather();
+        recommend();
+        renderHistory();
+      }
+      window.addEventListener('cropsense:langchange', localizeLabels);
+      localizeLabels();
+    })();
+  </script>
+</body>
+</html>

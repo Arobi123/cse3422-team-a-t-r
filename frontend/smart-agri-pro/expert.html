@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>বিশেষজ্ঞ ও প্রোফাইল | CropSense — স্মার্ট কৃষি সহায়ক</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="expert">
+  <div id="appHeader"></div>
+
+  <section class="page-hero">
+    <div class="container page-hero-grid">
+      <div>
+        <div class="eyebrow" data-i18n="expHeroEyebrow"></div>
+        <h1 data-i18n-html="expHeroTitle"></h1>
+        <p data-i18n="expHeroDesc"></p>
+      </div>
+      <div class="badge" style="background:rgba(184,220,127,0.18);color:var(--lime-400);padding:8px 14px;font-size:0.86rem">
+        Role-based Consultation Workflow
+      </div>
+    </div>
+  </section>
+
+  <main class="page-main">
+    <div class="container grid-side-main">
+      <!-- Left: Farmer Profile Management (MVP #02) -->
+      <section class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title" id="profTitle">কৃষক প্রোফাইল</h2>
+            <p class="card-subtitle" id="profSub">আপনার খামারের তথ্য সংরক্ষিত রাখুন।</p>
+          </div>
+          <span class="badge badge-green" id="roleBadge">Farmer</span>
+        </div>
+        <form id="profileForm">
+          <div class="field">
+            <label class="field-label" for="profName" data-i18n="labelName"></label>
+            <input id="profName" class="input" type="text" required>
+          </div>
+          <div class="field">
+            <label class="field-label" for="profPhone" data-i18n="labelPhone"></label>
+            <input id="profPhone" class="input" type="tel" required>
+          </div>
+          <div class="form-grid">
+            <div class="field">
+              <label class="field-label" for="profDiv" data-i18n="labelDivision"></label>
+              <select id="profDiv" class="select"></select>
+            </div>
+            <div class="field">
+              <label class="field-label" for="profSize" id="lblSize">জমির পরিমাণ (একর)</label>
+              <input id="profSize" class="input" type="number" step="0.1" min="0.1" value="2.5">
+            </div>
+          </div>
+          <div class="field mt-2">
+            <label class="field-label" for="profLand" data-i18n="labelLandType"></label>
+            <select id="profLand" class="select">
+              <option value="high">উঁচু জমি / High Land</option>
+              <option value="medium">মাঝারি জমি / Medium Land</option>
+              <option value="low">নিচু জমি / Low Land</option>
+            </select>
+          </div>
+          <button type="submit" class="btn btn-primary btn-block mt-2" id="saveProfBtn">প্রোফাইল সংরক্ষণ করুন</button>
+        </form>
+      </section>
+
+      <!-- Right: Experts & Consultation Requests -->
+      <div class="stack-lg">
+        <section class="card">
+          <h2 class="card-title" id="expDirTitle">উপলব্ধ কৃষি বিশেষজ্ঞবৃন্দ</h2>
+          <div class="grid-3 mt-3" id="expertsGrid"></div>
+        </section>
+
+        <section class="card">
+          <div class="card-header">
+            <h2 class="card-title" id="askTitle">পরামর্শের অনুরোধ পাঠান</h2>
+          </div>
+          <form id="reqForm">
+            <div class="form-grid">
+              <div class="field">
+                <label class="field-label" for="reqExpert" id="lblExpSel">বিশেষজ্ঞ নির্বাচন করুন</label>
+                <select id="reqExpert" class="select"></select>
+              </div>
+              <div class="field">
+                <label class="field-label" for="reqTopic" id="lblTopic">বিষয় / সমস্যা</label>
+                <input id="reqTopic" class="input" type="text" placeholder="যেমন: আলুর পাতায় বাদামি দাগ" required>
+              </div>
+            </div>
+            <div class="field mt-2">
+              <label class="field-label" for="reqNote" id="lblNote">বিস্তারিত বিবরণ</label>
+              <textarea id="reqNote" class="textarea" placeholder="কবে থেকে সমস্যা দেখা দিয়েছে, কোন সার দিয়েছেন..."></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary" id="submitReqBtn">অনুরোধ পাঠান</button>
+          </form>
+        </section>
+
+        <section class="card">
+          <div class="card-header">
+            <h2 class="card-title" id="reqListTitle">পরামর্শের তালিকা ও উত্তর</h2>
+            <span class="badge badge-slate" id="reqCountBadge">0</span>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th id="thFarmer">কৃষক</th>
+                  <th id="thTopic">বিষয়</th>
+                  <th id="thStatus">অবস্থা</th>
+                  <th id="thAction">কার্যক্রম</th>
+                </tr>
+              </thead>
+              <tbody id="reqTableBody"></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <div id="appFooter"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    (function () {
+      const profDiv = document.getElementById('profDiv');
+      const reqExpert = document.getElementById('reqExpert');
+
+      function populateOptions() {
+        const lang = CropSense.getLang();
+        const user = CropSense.getUser();
+        profDiv.innerHTML = CROPSENSE_DATA.divisions.map(d =>
+          `<option value="${d.id}" ${d.id === user.division ? 'selected' : ''}>${lang === 'bn' ? d.bn : d.en}</option>`
+        ).join('');
+        reqExpert.innerHTML = CROPSENSE_DATA.experts.map(e =>
+          `<option value="${e.nameEn}">${lang === 'bn' ? e.nameBn : e.nameEn} (${lang === 'bn' ? e.roleBn : e.roleEn})</option>`
+        ).join('');
+      }
+
+      function loadProfile() {
+        const u = CropSense.getUser();
+        document.getElementById('profName').value = u.name || '';
+        document.getElementById('profPhone').value = u.phone || '';
+        document.getElementById('profSize').value = u.farmSize || '2.0';
+        document.getElementById('profLand').value = u.landType || 'medium';
+        document.getElementById('roleBadge').textContent = (u.role || 'farmer').toUpperCase();
+      }
+
+      function renderExperts() {
+        const lang = CropSense.getLang();
+        document.getElementById('expertsGrid').innerHTML = CROPSENSE_DATA.experts.map(e => `
+          <div class="expert-card">
+            <div class="flex-center">
+              <div class="expert-avatar">${e.initials}</div>
+              <div>
+                <strong style="display:block;line-height:1.25">${CropSense.escapeHTML(lang === 'bn' ? e.nameBn : e.nameEn)}</strong>
+                <span class="text-xs muted">${CropSense.escapeHTML(lang === 'bn' ? e.roleBn : e.roleEn)}</span>
+              </div>
+            </div>
+            <div class="text-xs muted">${CropSense.escapeHTML(lang === 'bn' ? e.specBn : e.specEn)}</div>
+            <div class="flex-between">
+              <span class="badge ${e.available ? 'badge-green' : 'badge-slate'}">${e.available ? (lang === 'bn' ? 'সক্রিয়' : 'Available') : (lang === 'bn' ? 'ব্যস্ত' : 'Busy')}</span>
+              <span class="text-xs fw-700">★ ${e.rating}</span>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      function renderRequests() {
+        const lang = CropSense.getLang();
+        const list = CropSense.getRequests();
+        document.getElementById('reqCountBadge').textContent = CropSense.toBnNum(list.length);
+        document.getElementById('reqTableBody').innerHTML = list.map((r, i) => {
+          const badge = r.status === 'replied' ? 'badge-green' : r.status === 'accepted' ? 'badge-sky' : 'badge-gold';
+          const statusLabel = r.status === 'replied' ? (lang === 'bn' ? 'উত্তর দেওয়া হয়েছে' : 'Replied') : r.status === 'accepted' ? (lang === 'bn' ? 'গৃহীত' : 'Accepted') : (lang === 'bn' ? 'অপেক্ষমাণ' : 'Pending');
+          return `<tr>
+            <td><strong>${r.id}</strong><div class="text-xs muted">${r.date}</div></td>
+            <td>${CropSense.escapeHTML(lang === 'bn' ? r.farmerBn : r.farmerEn)}<div class="text-xs muted">${CropSense.escapeHTML(lang === 'bn' ? r.districtBn : r.districtEn)}</div></td>
+            <td>
+              <strong>${CropSense.escapeHTML(lang === 'bn' ? r.topicBn : r.topicEn)}</strong>
+              ${(r.adviceBn || r.adviceEn) ? `<div class="text-xs mt-1" style="color:var(--emerald-700)">→ ${CropSense.escapeHTML(lang === 'bn' ? (r.adviceBn || r.adviceEn) : (r.adviceEn || r.adviceBn))}</div>` : `<div class="text-xs muted">${CropSense.escapeHTML(r.expertName)}</div>`}
+            </td>
+            <td><span class="badge ${badge}">${statusLabel}</span></td>
+            <td>
+              ${r.status !== 'replied' ? `<button type="button" class="btn btn-outline btn-sm" data-reply="${i}">${lang === 'bn' ? 'উত্তর দিন' : 'Reply'}</button>` : '<span class="text-xs muted">✓ Done</span>'}
+            </td>
+          </tr>`;
+        }).join('');
+
+        document.querySelectorAll('[data-reply]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const idx = +btn.dataset.reply;
+            const list = CropSense.getRequests();
+            const reply = prompt(lang === 'bn' ? 'কৃষকের জন্য লিখিত পরামর্শ দিন:' : 'Enter written advice for the farmer:');
+            if (!reply || !reply.trim()) return;
+            list[idx].status = 'replied';
+            list[idx].adviceBn = reply.trim();
+            list[idx].adviceEn = reply.trim();
+            CropSense.setJSON(CropSense.KEYS.requests, list);
+            renderRequests();
+            CropSense.toast(lang === 'bn' ? 'পরামর্শ সংরক্ষিত হয়েছে!' : 'Expert advice saved!');
+          });
+        });
+      }
+
+      document.getElementById('profileForm').addEventListener('submit', e => {
+        e.preventDefault();
+        const u = CropSense.getUser();
+        CropSense.setUser({
+          ...u,
+          name: document.getElementById('profName').value.trim(),
+          phone: document.getElementById('profPhone').value.trim(),
+          division: profDiv.value,
+          farmSize: document.getElementById('profSize').value,
+          landType: document.getElementById('profLand').value
+        });
+        CropSense.toast(CropSense.getLang() === 'bn' ? 'প্রোফাইল সফলভাবে হালনাগাদ হয়েছে!' : 'Profile updated successfully!');
+      });
+
+      document.getElementById('reqForm').addEventListener('submit', e => {
+        e.preventDefault();
+        const u = CropSense.getUser();
+        const div = CROPSENSE_DATA.divisions.find(d => d.id === u.division) || CROPSENSE_DATA.divisions[0];
+        const topic = document.getElementById('reqTopic').value.trim();
+        const list = CropSense.getRequests();
+        list.unshift({
+          id: 'REQ-' + Math.floor(1030 + Math.random() * 800),
+          farmerBn: u.name, farmerEn: u.name,
+          districtBn: div.bn, districtEn: div.en,
+          topicBn: topic, topicEn: topic,
+          expertName: reqExpert.value,
+          status: 'pending',
+          date: new Date().toISOString().slice(0, 10),
+          adviceBn: '', adviceEn: ''
+        });
+        CropSense.setJSON(CropSense.KEYS.requests, list);
+        document.getElementById('reqForm').reset();
+        renderRequests();
+        CropSense.toast(CropSense.getLang() === 'bn' ? 'বিশেষজ্ঞের কাছে অনুরোধ পাঠানো হয়েছে!' : 'Appointment request sent!');
+      });
+
+      function localize() {
+        const lang = CropSense.getLang();
+        populateOptions();
+        document.getElementById('profTitle').textContent = lang === 'bn' ? 'কৃষক প্রোফাইল' : 'Farmer Profile';
+        document.getElementById('profSub').textContent = lang === 'bn' ? 'আপনার খামারের তথ্য হালনাগাদ রাখুন।' : 'Keep your farm details up to date.';
+        document.getElementById('lblSize').textContent = lang === 'bn' ? 'জমির পরিমাণ (একর)' : 'Farm Size (acres)';
+        document.getElementById('saveProfBtn').textContent = lang === 'bn' ? 'প্রোফাইল সংরক্ষণ করুন' : 'Save Profile';
+        document.getElementById('expDirTitle').textContent = lang === 'bn' ? 'উপলব্ধ কৃষি বিশেষজ্ঞবৃন্দ' : 'Agricultural Experts';
+        document.getElementById('askTitle').textContent = lang === 'bn' ? 'পরামর্শের অনুরোধ পাঠান' : 'Submit Consultation Request';
+        document.getElementById('lblExpSel').textContent = lang === 'bn' ? 'বিশেষজ্ঞ নির্বাচন' : 'Select Expert';
+        document.getElementById('lblTopic').textContent = lang === 'bn' ? 'বিষয় / সমস্যা' : 'Topic / Issue';
+        document.getElementById('lblNote').textContent = lang === 'bn' ? 'বিস্তারিত বিবরণ' : 'Additional Details';
+        document.getElementById('submitReqBtn').textContent = lang === 'bn' ? 'অনুরোধ পাঠান' : 'Send Request';
+        document.getElementById('reqListTitle').textContent = lang === 'bn' ? 'পরামর্শের তালিকা ও উত্তর' : 'Consultation Requests';
+        document.getElementById('thFarmer').textContent = lang === 'bn' ? 'কৃষক' : 'Farmer';
+        document.getElementById('thTopic').textContent = lang === 'bn' ? 'বিষয়' : 'Topic';
+        document.getElementById('thStatus').textContent = lang === 'bn' ? 'অবস্থা' : 'Status';
+        document.getElementById('thAction').textContent = lang === 'bn' ? 'কার্যক্রম' : 'Action';
+        renderExperts();
+        renderRequests();
+      }
+      window.addEventListener('cropsense:langchange', localize);
+      loadProfile();
+      localize();
+    })();
+  </script>
+</body>
+</html>

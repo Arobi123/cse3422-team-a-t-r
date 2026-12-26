@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>লগইন | CropSense — স্মার্ট কৃষি সহায়ক</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="auth-body" data-page="login">
+  <div class="auth-shell">
+    <!-- Left Brand & Storytelling Panel -->
+    <section class="auth-hero" aria-label="About CropSense">
+      <img class="auth-hero-bg" src="images/login.jpg" alt="মাঠে ট্যাবলেট হাতে বাংলাদেশি কৃষক">
+      <div class="auth-topbar">
+        <a class="brand" href="index.html">
+          <span class="brand-mark">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 20h10"/><path d="M10 20c5.5-2.5.8-6.4 3-10"/><path d="M9.5 9.4c1.1.8 1.8 2.2 2.3 3.7-2 .4-3.5.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2 2.8-.5 4.4 0 5.5.8z"/><path d="M14.1 6a7 7 0 0 0-1.1 4c1.9-.1 3.3-.6 4.3-1.4 1-1 1.6-2.3 1.7-4.6-2.7.1-4 1-4.9 2z"/></svg>
+          </span>
+          <span class="brand-text">
+            <span class="brand-title" data-i18n="brandName"></span>
+            <span class="brand-sub" data-i18n="brandSub"></span>
+          </span>
+        </a>
+        <div class="nav-actions">
+          <button type="button" class="icon-btn" id="authVoiceBtn" title="Read aloud" aria-label="Read aloud">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+          </button>
+          <button type="button" class="lang-toggle" data-lang-btn aria-label="Switch language">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+            <span data-lang-label>EN</span>
+          </button>
+          <button type="button" class="icon-btn" data-theme-btn aria-label="Toggle color theme">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="auth-hero-content">
+        <div class="pill-row">
+          <span class="pill-outline" data-i18n="heroPill1"></span>
+          <span class="pill-outline" data-i18n="heroPill2"></span>
+        </div>
+        <h1>
+          <span style="color:#fff" data-i18n="heroTitle1"></span>
+          <span data-i18n="heroTitle2"></span>
+        </h1>
+        <p class="auth-hero-lead" data-i18n="heroLead"></p>
+
+        <div class="feature-mini-grid">
+          <div class="feature-mini">
+            <span class="feature-mini-icon">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 20h10M10 20c5.5-2.5.8-6.4 3-10"/><path d="M9.5 9.4c1.1.8 1.8 2.2 2.3 3.7-2 .4-3.5.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2 2.8-.5 4.4 0 5.5.8z"/></svg>
+            </span>
+            <div><strong data-i18n="mini1T"></strong><span data-i18n="mini1D"></span></div>
+          </div>
+          <div class="feature-mini">
+            <span class="feature-mini-icon">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/></svg>
+            </span>
+            <div><strong data-i18n="mini2T"></strong><span data-i18n="mini2D"></span></div>
+          </div>
+          <div class="feature-mini">
+            <span class="feature-mini-icon">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>
+            </span>
+            <div><strong data-i18n="mini3T"></strong><span data-i18n="mini3D"></span></div>
+          </div>
+          <div class="feature-mini">
+            <span class="feature-mini-icon">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/></svg>
+            </span>
+            <div><strong data-i18n="mini4T"></strong><span data-i18n="mini4D"></span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="auth-hero-footer">
+        <span>Team <strong>CropSense</strong> • Afifa • Tasfia • Nonima</span>
+        <a href="tel:16123" style="color:var(--gold-500);font-weight:700" data-i18n="helplineBtn"></a>
+      </div>
+    </section>
+
+    <!-- Right Auth Card Panel -->
+    <section class="auth-panel">
+      <div class="auth-card">
+        <h2 data-i18n="authWelcome"></h2>
+        <p class="lead" data-i18n="authLead"></p>
+
+        <!-- Login / Register Tabs -->
+        <div class="tabs" role="tablist">
+          <button type="button" class="tab-btn active" role="tab" aria-selected="true" id="tabLogin" data-i18n="tabLogin"></button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" id="tabRegister" data-i18n="tabRegister"></button>
+        </div>
+
+        <!-- Role Selector (matches Slide 4: Farmer / Expert / Admin) -->
+        <div class="role-pills" role="group" aria-label="Select Role">
+          <button type="button" class="role-pill active" data-role="farmer">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 20h10M10 20c5.5-2.5.8-6.4 3-10"/><path d="M9.5 9.4c1.1.8 1.8 2.2 2.3 3.7-2 .4-3.5.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2 2.8-.5 4.4 0 5.5.8z"/></svg>
+            <span data-i18n="roleFarmer"></span>
+          </button>
+          <button type="button" class="role-pill" data-role="expert">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+            <span data-i18n="roleExpert"></span>
+          </button>
+          <button type="button" class="role-pill" data-role="admin">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            <span data-i18n="roleAdmin"></span>
+          </button>
+        </div>
+
+        <!-- Login Form -->
+        <form id="loginForm" novalidate>
+          <div class="steps-inline">
+            <div class="step-item"><span class="step-num">1</span><span data-i18n="stepPhone"></span></div>
+            <div class="step-item"><span class="step-num">2</span><span data-i18n="stepPin"></span></div>
+            <div class="step-item"><span class="step-num">3</span><span data-i18n="stepEnter"></span></div>
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="loginPhone">
+              <span data-i18n="labelPhone"></span>
+              <span class="field-hint">01XXXXXXXXX</span>
+            </label>
+            <div class="input-wrap">
+              <span class="input-icon">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+              </span>
+              <input id="loginPhone" class="input has-icon" type="tel" inputmode="numeric" pattern="01[3-9][0-9]{8}" placeholder="01712345678" required>
+            </div>
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="loginPin">
+              <span data-i18n="labelPin"></span>
+              <span class="field-hint">4 digits</span>
+            </label>
+            <div class="input-wrap">
+              <span class="input-icon">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+              </span>
+              <input id="loginPin" class="input has-icon" type="password" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" placeholder="••••" required>
+              <button type="button" class="input-action" id="togglePin" aria-label="Show PIN">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <div id="loginError" class="alert alert-warn mb-0" style="margin-bottom:14px" hidden></div>
+
+          <button type="submit" class="btn btn-primary btn-block" data-i18n="btnLogin"></button>
+          <button type="button" class="btn btn-secondary btn-block mt-2" id="demoFillBtn" data-i18n="btnDemoFill"></button>
+        </form>
+
+        <!-- Register Form -->
+        <form id="registerForm" hidden novalidate>
+          <div class="field">
+            <label class="field-label" for="regName" data-i18n="labelName"></label>
+            <input id="regName" class="input" type="text" placeholder="রফিকুল ইসলাম / Rafiqul Islam" required>
+          </div>
+          <div class="field">
+            <label class="field-label" for="regPhone" data-i18n="labelPhone"></label>
+            <input id="regPhone" class="input" type="tel" inputmode="numeric" pattern="01[3-9][0-9]{8}" placeholder="01712345678" required>
+          </div>
+          <div class="form-grid">
+            <div class="field">
+              <label class="field-label" for="regDiv" data-i18n="labelDivision"></label>
+              <select id="regDiv" class="select"></select>
+            </div>
+            <div class="field">
+              <label class="field-label" for="regLand" data-i18n="labelLandType"></label>
+              <select id="regLand" class="select">
+                <option value="high">উঁচু জমি / High</option>
+                <option value="medium" selected>মাঝারি জমি / Medium</option>
+                <option value="low">নিচু জমি / Low</option>
+              </select>
+            </div>
+          </div>
+          <div class="field mt-2">
+            <label class="field-label" for="regPin" data-i18n="labelPin"></label>
+            <input id="regPin" class="input" type="password" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" placeholder="1234" required>
+          </div>
+          <div id="regError" class="alert alert-warn" style="margin-bottom:14px" hidden></div>
+          <button type="submit" class="btn btn-primary btn-block" data-i18n="btnRegister"></button>
+        </form>
+
+        <div class="divider"></div>
+        <div class="flex-between text-xs muted">
+          <span data-i18n="demoNotice"></span>
+          <a href="crop.html" class="fw-600">Preview →</a>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    (function () {
+      let selectedRole = 'farmer';
+      const tabLogin = document.getElementById('tabLogin');
+      const tabRegister = document.getElementById('tabRegister');
+      const loginForm = document.getElementById('loginForm');
+      const registerForm = document.getElementById('registerForm');
+      const regDiv = document.getElementById('regDiv');
+
+      function populateDivs() {
+        const lang = CropSense.getLang();
+        regDiv.innerHTML = CROPSENSE_DATA.divisions.map(d =>
+          `<option value="${d.id}">${lang === 'bn' ? d.bn : d.en}</option>`
+        ).join('');
+      }
+      populateDivs();
+      window.addEventListener('cropsense:langchange', populateDivs);
+
+      tabLogin.addEventListener('click', () => {
+        tabLogin.classList.add('active'); tabRegister.classList.remove('active');
+        loginForm.hidden = false; registerForm.hidden = true;
+      });
+      tabRegister.addEventListener('click', () => {
+        tabRegister.classList.add('active'); tabLogin.classList.remove('active');
+        registerForm.hidden = false; loginForm.hidden = true;
+      });
+
+      document.querySelectorAll('.role-pill').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.role-pill').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          selectedRole = btn.dataset.role;
+        });
+      });
+
+      document.getElementById('togglePin').addEventListener('click', () => {
+        const pin = document.getElementById('loginPin');
+        pin.type = pin.type === 'password' ? 'text' : 'password';
+      });
+
+      document.getElementById('demoFillBtn').addEventListener('click', () => {
+        document.getElementById('loginPhone').value = '01712345678';
+        document.getElementById('loginPin').value = '1234';
+        CropSense.toast(CropSense.getLang() === 'bn' ? 'ডেমো নম্বর ও পিন বসানো হয়েছে।' : 'Demo credentials filled.');
+      });
+
+      document.getElementById('authVoiceBtn').addEventListener('click', CropSense.speakSummary);
+
+      function routeByRole(role) {
+        if (role === 'admin') return 'admin.html';
+        if (role === 'expert') return 'expert.html';
+        return 'crop.html';
+      }
+
+      loginForm.addEventListener('submit', e => {
+        e.preventDefault();
+        const phone = document.getElementById('loginPhone').value.trim();
+        const pin = document.getElementById('loginPin').value.trim();
+        const err = document.getElementById('loginError');
+        if (!/^01[3-9][0-9]{8}$/.test(phone)) {
+          err.textContent = CropSense.getLang() === 'bn'
+            ? 'সঠিক ১১ সংখ্যার বাংলাদেশি মোবাইল নম্বর দিন (যেমন: 01712345678)।'
+            : 'Enter a valid 11-digit Bangladesh mobile number (e.g., 01712345678).';
+          err.hidden = false; return;
+        }
+        if (!/^[0-9]{4}$/.test(pin)) {
+          err.textContent = CropSense.getLang() === 'bn'
+            ? '৪ সংখ্যার সঠিক পিন দিন।'
+            : 'Please enter a valid 4-digit PIN.';
+          err.hidden = false; return;
+        }
+        err.hidden = true;
+        // TODO: Replace with POST /api/auth/login (Node.js/Express backend)
+        const existing = CropSense.getUser();
+        const names = { farmer: 'রফিকুল ইসলাম', expert: 'ড. মাহফুজুর রহমান', admin: 'Afifa Sultana (Admin)' };
+        CropSense.setUser({
+          ...existing,
+          phone,
+          role: selectedRole,
+          name: existing.phone === phone ? existing.name : names[selectedRole]
+        });
+        location.href = routeByRole(selectedRole);
+      });
+
+      registerForm.addEventListener('submit', e => {
+        e.preventDefault();
+        const name = document.getElementById('regName').value.trim();
+        const phone = document.getElementById('regPhone').value.trim();
+        const pin = document.getElementById('regPin').value.trim();
+        const err = document.getElementById('regError');
+        if (!name || !/^01[3-9][0-9]{8}$/.test(phone) || !/^[0-9]{4}$/.test(pin)) {
+          err.textContent = CropSense.getLang() === 'bn'
+            ? 'অনুগ্রহ করে নাম, সঠিক মোবাইল নম্বর (01XXXXXXXXX) এবং ৪ সংখ্যার পিন দিন।'
+            : 'Please provide your name, a valid mobile number (01XXXXXXXXX), and a 4-digit PIN.';
+          err.hidden = false; return;
+        }
+        err.hidden = true;
+        // TODO: Replace with POST /api/auth/register
+        CropSense.setUser({
+          name,
+          phone,
+          role: selectedRole,
+          division: regDiv.value,
+          landType: document.getElementById('regLand').value,
+          farmSize: '1.5'
+        });
+        CropSense.toast(CropSense.getLang() === 'bn' ? 'নিবন্ধন সফল হয়েছে!' : 'Account created!');
+        setTimeout(() => { location.href = routeByRole(selectedRole); }, 450);
+      });
+    })();
+  </script>
+</body>
+</html>
